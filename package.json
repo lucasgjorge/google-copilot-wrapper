@@ -8,9 +8,13 @@
   "scripts": {
     "dev": "concurrently -n api,web -c blue,magenta \"npm run dev -w apps/api\" \"npm run dev -w apps/web\"",
     "build": "npm run build -w apps/api && npm run build -w apps/web",
-    "typecheck": "npm run typecheck -w apps/api && npm run typecheck -w apps/web"
+    "typecheck": "npm run typecheck -w apps/api && npm run typecheck -w apps/web",
+    "test": "npm test -w apps/api",
+    "arch:check": "npm run arch:check -w apps/api && npm run arch:check -w apps/web",
+    "check": "npm run typecheck && npm run arch:check && npm test"
   },
   "devDependencies": {
-    "concurrently": "^10.1.0"
+    "concurrently": "^10.1.0",
+    "typescript": "^5.9.3"
   }
 }
